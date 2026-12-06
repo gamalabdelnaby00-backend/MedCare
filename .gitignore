@@ -1,6 +1,32 @@
+# Visual Studio
 .vs/
+*.user
+*.suo
+
+# Build files
 **/bin/
 **/obj/
 TestResults/
-*.user
-*.suo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local settings
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Database files
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.bak
+
+# Certificates and keys
+*.pfx
+*.p12
+*.key
+*.pem
