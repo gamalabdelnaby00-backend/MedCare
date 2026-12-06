@@ -56,22 +56,14 @@ The public booking API is account-less:
 
 Bookings are created as `Pending` for reception review. The booking POST is rate-limited to five requests per IP per minute.
 
-## Product requirements and roadmap
-
-See:
-
-- `docs/MedCare-Requirements.md`
-- `docs/MedCare-Implementation-Roadmap.md`
-- `docs/design-reference/original/` for the supplied screen references.
-
 ## Verification note
 
 This delivery has not been built or executed in this authoring environment because the .NET SDK and SQL Server are unavailable. Do not consider it a production release until restore/build/tests, SQL migration rehearsal, and Paymob sandbox callbacks have passed.
 
 ## Payments
 
-Cash is settled at the clinic counter. InstaPay and bank transfers require manual confirmation. Visa and Vodafone Cash use the Paymob Intention API and signed transaction-processed webhooks. Configure all Paymob credentials in User Secrets or environment variables; do not commit real keys. See `docs/FINAL-REPAIR-REPORT.md` for endpoint details, refund limitations, and sandbox setup.
+Cash is settled at the clinic counter. InstaPay and bank transfers require manual confirmation. Visa and Vodafone Cash use the Paymob Intention API and signed transaction-processed webhooks. Configure all Paymob credentials in User Secrets or environment variables; do not commit real keys.
 
 ## Phase 4 – Doctor specialty and branch assignments
 
-Doctor creation and update now require one specialty and one or more branches. The specialty must be enabled and active in every assigned branch, and all assignments must belong to the same clinic. See `docs/PHASE4_NOTES.md` for API details and migration instructions.
+Doctor creation and update now require one specialty and one or more branches. The specialty must be enabled and active in every assigned branch, and all assignments must belong to the same clinic.

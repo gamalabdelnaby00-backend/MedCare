@@ -28,8 +28,6 @@ dotnet test .\Tests\Tests.csproj
 - Visa وVodafone Cash: من خلال Paymob Hosted Checkout، ولا يتحول الدفع إلى Completed إلا بعد Webhook صحيح وموقّع.
 - الاسترداد الإلكتروني يظل Pending حتى تنفيذ/التحقق من الاسترداد لدى المزود ثم اعتماد المرجع في MedCare.
 
-تفاصيل إعداد Paymob وواجهات الدفع موجودة في `docs/FINAL-REPAIR-REPORT.md`.
-
 ## الحجز العام
 
 - `GET /api/public/clinic`
@@ -44,4 +42,4 @@ dotnet test .\Tests\Tests.csproj
 
 ## ملاحظة التسليم
 
-هذا أرشيف مصدر كامل للحل الموجود، وليس شهادة خلو من الأخطاء. لم يتم تشغيل Build/Tests أو تطبيق migrations أو تنفيذ معاملات Paymob sandbox في بيئة إعداد هذه النسخة لعدم توافر .NET SDK واتصال SQL Server وبيانات حساب Paymob. راجع التقرير النهائي قبل النشر.
+هذا أرشيف مصدر كامل للحل الموجود، وليس شهادة خلو من الأخطاء. لم يتم تشغيل Build/Tests أو تطبيق migrations أو تنفيذ معاملات Paymob sandbox في بيئة إعداد هذه النسخة لعدم توافر .NET SDK واتصال SQL Server وبيانات حساب Paymob.
