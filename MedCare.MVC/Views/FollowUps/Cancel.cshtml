@@ -1,0 +1,7 @@
+@model FollowUpItemDto
+@{ ViewData["Title"]="إلغاء المتابعة"; }
+<div class="page-heading"><div><small>الرعاية الطبية / المتابعات</small><h1>إلغاء المتابعة</h1><p>@Model.PatientName — موعد المتابعة @UiText.DateText(Model.DueDate)</p></div><a class="secondary-button" asp-action="Index">العودة للمتابعات</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>سبب الإلغاء</h3><small>السبب مطلوب ويُحفظ في ملف المريض</small></div></div>
+<form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="form-grid">
+<div class="field full-span"><label>السبب</label><textarea name="reason" rows="3" maxlength="1000" required></textarea></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">رجوع</a><button class="primary-button">تأكيد الإلغاء</button></div></form></div>

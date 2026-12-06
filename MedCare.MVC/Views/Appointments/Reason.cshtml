@@ -1,0 +1,7 @@
+@model AppointmentDto
+@{ var op=(string)ViewBag.Operation; bool reject=op=="reject"; ViewData["Title"]=reject?"رفض الحجز":"إلغاء الحجز"; var branchId=(Guid)ViewBag.BranchId; var date=(DateTime)ViewBag.Date; }
+<div class="page-heading"><div><small>إدارة المواعيد / @UiText.Ref(Model)</small><h1>@ViewData["Title"]</h1><p>@ViewBag.PatientName — @UiText.DateTimeText(Model.StartAt)</p></div><a class="secondary-button" asp-action="Index" asp-route-branchId="@branchId" asp-route-date="@date.ToString("yyyy-MM-dd")">العودة للحجوزات</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>@(reject?"سبب الرفض":"سبب الإلغاء")</h3><small>@(reject?"السبب مطلوب ويُسجَّل في سجل الحجز مع اسمك والوقت.":"السبب اختياري لكنه يُسجَّل في سجل الحجز مع اسمك والوقت.")</small></div></div>
+<form asp-action="Action" method="post" class="form-grid"><input type="hidden" name="id" value="@Model.Id"/><input type="hidden" name="operation" value="@op"/><input type="hidden" name="branchId" value="@branchId"/><input type="hidden" name="date" value="@date.ToString("yyyy-MM-dd")"/>
+<div class="field full-span"><label>السبب</label><textarea name="reason" rows="3" maxlength="1000" required="@reject"></textarea></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index" asp-route-branchId="@branchId" asp-route-date="@date.ToString("yyyy-MM-dd")">رجوع</a><button class="primary-button">@(reject?"تأكيد الرفض":"تأكيد الإلغاء")</button></div></form></div>

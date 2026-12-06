@@ -1,0 +1,8 @@
+@model SaveDoctorRequest
+@{ ViewData["Title"]="تعديل طبيب"; var id=(Guid)ViewBag.DoctorId; }
+<div class="page-heading"><div><small>إدارة العيادة</small><h1>تعديل بيانات الطبيب</h1><p>@Model.FullName</p></div><a class="secondary-button" asp-action="Index">العودة للأطباء</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات الطبيب</h3><small>عدّل البيانات ثم احفظ</small></div></div>
+<div class="notice full-span">النبذة ورقم الترخيص لا تُرجعهما الـ API عند القراءة، لذلك تظهر الحقلان فارغتين. أعد إدخالهما إن كنت لا تريد استبدالهما بقيم فارغة.</div>
+<form asp-action="Edit" asp-route-id="@id" method="post" class="form-grid"><div asp-validation-summary="ModelOnly" class="validation full-span"></div><partial name="_DoctorForm" model="Model"/>
+<label class="check-field full-span"><input asp-for="IsActive"/> الطبيب نشط</label>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ التغييرات</button></div></form></div>

@@ -1,0 +1,11 @@
+@model CreateFollowUpForm
+@{ ViewData["Title"]="تحديد متابعة"; var policy=ViewBag.Policy as FollowUpPolicyItem ?? new FollowUpPolicyItem(); }
+<div class="page-heading"><div><small>الرعاية الطبية / المتابعات</small><h1>تحديد متابعة</h1><p>@ViewBag.PatientName</p></div><a class="secondary-button" asp-controller="Patients" asp-action="Visit" asp-route-id="@Model.MedicalVisitId" asp-route-patientId="@Model.PatientId">العودة للزيارة</a></div>
+@if(!policy.IsEnabled){<div class="alert warning">إعادة الكشف معطّلة في سياسة العيادة، فلن يُقبل إنشاء متابعة. يمكن تفعيلها من الإعدادات.</div>}
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات المتابعة</h3><small>المريض هو مريض هذه الزيارة</small></div></div>
+<div class="notice">سعر إعادة الكشف: <b>@UiText.PriceRule(policy.PriceType,policy.PriceValue)</b>، ويسري لمدة <b>@policy.ValidityDays</b> يوماً من تاريخ الزيارة. تاريخ المتابعة أدناه هو موعد العودة الموصى به فقط.</div>
+<form asp-action="Create" method="post" class="form-grid"><input type="hidden" asp-for="MedicalVisitId"/><input type="hidden" asp-for="PatientId"/>
+<div class="field"><label>المريض</label><input value="@ViewBag.PatientName" disabled/></div>
+<div class="field"><label>موعد المتابعة الموصى به</label><input asp-for="DueDate" type="date" value="@Model.DueDate.ToString("yyyy-MM-dd")" min="@DateTime.Today.ToString("yyyy-MM-dd")" required/></div>
+<div class="field full-span"><label>تعليمات للمتابعة (اختياري)</label><textarea asp-for="Notes" rows="3" maxlength="1000" placeholder="مثال: إعادة تحليل السكر قبل الموعد"></textarea></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-controller="Patients" asp-action="Visit" asp-route-id="@Model.MedicalVisitId" asp-route-patientId="@Model.PatientId">إلغاء</a><button class="primary-button" disabled="@(!policy.IsEnabled)">حفظ المتابعة　＋</button></div></form></div>

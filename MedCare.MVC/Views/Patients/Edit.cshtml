@@ -1,0 +1,7 @@
+@model SavePatientRequest
+@{ ViewData["Title"]="تعديل بيانات المريض"; var id=(Guid)ViewBag.PatientId; }
+<div class="page-heading"><div><small>ملفات المرضى</small><h1>تعديل بيانات المريض</h1><p>رقم المريض: @ViewBag.PatientNumber</p></div><a class="secondary-button" asp-action="Details" asp-route-id="@id">العودة لملف المريض</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات المريض</h3><small>عدّل البيانات ثم احفظ</small></div></div>
+<form asp-action="Edit" asp-route-id="@id" method="post" class="form-grid"><div asp-validation-summary="ModelOnly" class="validation full-span"></div>
+<partial name="_PatientForm" model="Model"/>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Details" asp-route-id="@id">إلغاء</a><button class="primary-button">حفظ التغييرات</button></div></form></div>

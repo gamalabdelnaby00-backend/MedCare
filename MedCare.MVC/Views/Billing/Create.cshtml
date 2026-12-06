@@ -1,0 +1,9 @@
+@model CreateInvoiceForm
+@{ ViewData["Title"]="فاتورة جديدة"; var apps=ViewBag.Appointments as List<AppointmentDto> ?? []; }
+<div class="page-heading"><div><small>الحسابات</small><h1>إصدار فاتورة</h1><p>@ViewBag.PatientName</p></div><a class="secondary-button" asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId">العودة لملف المريض</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات الفاتورة</h3><small>سعر الخدمة يؤخذ من الحجز</small></div></div>
+<form asp-action="Create" method="post" class="form-grid"><input type="hidden" asp-for="PatientId"/><div asp-validation-summary="ModelOnly" class="validation full-span"></div>
+<div class="field full-span"><label>الحجز</label><select asp-for="AppointmentId" required><option value="">اختر الحجز</option>@foreach(var a in apps){<option value="@a.Id" selected="@(a.Id==Model.AppointmentId)">@UiText.Ref(a) — @UiText.DateTimeText(a.StartAt) — @UiText.Money(a.ServicePrice)</option>}</select></div>
+<div class="field"><label>الخصم (ج.م)</label><input asp-for="DiscountAmount" type="number" min="0" step="0.01"/></div><div class="field"><label>الضريبة (ج.م)</label><input asp-for="TaxAmount" type="number" min="0" step="0.01"/></div>
+<div class="field full-span"><label>ملاحظات</label><textarea asp-for="Notes" rows="2"></textarea></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId">إلغاء</a><button class="primary-button">إصدار الفاتورة　＋</button></div></form></div>

@@ -1,0 +1,8 @@
+@model CreateUserRequest
+@{ ViewData["Title"]="مستخدم جديد"; var roles=ViewBag.Roles as List<RoleDto> ?? []; }
+<div class="page-heading"><div><small>الإدارة</small><h1>إضافة مستخدم</h1><p>حساب دخول جديد مع الأدوار.</p></div><a class="secondary-button" asp-action="Index">العودة للمستخدمين</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات المستخدم</h3></div></div>
+<form asp-action="Create" method="post" class="form-grid"><div asp-validation-summary="ModelOnly" class="validation full-span"></div>
+<div class="field full-span"><label>الاسم الكامل</label><input asp-for="FullName" required/></div><div class="field"><label>اسم الدخول</label><input asp-for="UserName" autocomplete="off" required/></div><div class="field"><label>كلمة المرور</label><input asp-for="Password" type="password" autocomplete="new-password" required/></div><div class="field"><label>البريد الإلكتروني</label><input asp-for="Email" type="email"/></div><div class="field"><label>الهاتف</label><input asp-for="PhoneNumber"/></div>
+<div class="field full-span"><label>الأدوار</label>@foreach(var r in roles.Where(x=>x.IsActive)){<label class="check-field"><input type="checkbox" name="RoleIds" value="@r.Id"/> @r.Name @(r.Description is null?"":"— "+r.Description)</label>}</div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ المستخدم　＋</button></div></form></div>

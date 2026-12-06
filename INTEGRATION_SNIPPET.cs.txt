@@ -1,0 +1,13 @@
+// Add these usings to MedCare.Infrastructure/DependencyInjection.cs:
+using MedCare.Application.Notifications.Interfaces;
+using MedCare.Infrastructure.Notifications;
+using MedCare.Infrastructure.Options;
+using Microsoft.Extensions.Hosting;
+
+// Add inside AddInfrastructure before return services:
+services.Configure<NotificationProviderOptions>(configuration.GetSection(NotificationProviderOptions.SectionName));
+services.AddHttpClient<INotificationChannelSender, HttpNotificationChannelSender>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(20);
+});
+services.AddHostedService<NotificationDeliveryWorker>();

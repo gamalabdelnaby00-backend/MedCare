@@ -1,0 +1,8 @@
+@model AppointmentDto
+@{ ViewData["Title"]="إعادة جدولة الحجز"; var branchId=(Guid)ViewBag.BranchId; var date=(DateTime)ViewBag.Date; }
+<div class="page-heading"><div><small>إدارة المواعيد / @UiText.Ref(Model)</small><h1>إعادة جدولة الحجز</h1><p>@ViewBag.PatientName — الموعد الحالي: @UiText.DateTimeText(Model.StartAt)</p></div><a class="secondary-button" asp-action="Index" asp-route-branchId="@branchId" asp-route-date="@date.ToString("yyyy-MM-dd")">العودة للحجوزات</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>الموعد الجديد</h3><small>تُراجَع قواعد جدول الطبيب والتعارض عند الحفظ، ويُحفظ الموعد القديم في السجل.</small></div></div>
+<form asp-action="Reschedule" method="post" class="form-grid"><input type="hidden" name="id" value="@Model.Id"/><input type="hidden" name="branchId" value="@branchId"/><input type="hidden" name="date" value="@date.ToString("yyyy-MM-dd")"/>
+<div class="field"><label>التاريخ والوقت الجديد</label><input type="datetime-local" name="newStartAt" value="@Model.StartAt.ToString("yyyy-MM-ddTHH:mm")" required/></div>
+<div class="field full-span"><label>سبب إعادة الجدولة</label><textarea name="reason" rows="3" maxlength="1000" required></textarea></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index" asp-route-branchId="@branchId" asp-route-date="@date.ToString("yyyy-MM-dd")">رجوع</a><button class="primary-button">حفظ الموعد الجديد</button></div></form></div>

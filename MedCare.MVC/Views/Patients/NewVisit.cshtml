@@ -1,0 +1,23 @@
+@model CreateVisitForm
+@{ ViewData["Title"]="تسجيل زيارة"; var apps=ViewBag.Appointments as List<AppointmentDto> ?? []; }
+<div class="page-heading"><div><small>ملفات المرضى</small><h1>تسجيل زيارة طبية</h1><p>@ViewBag.PatientName</p></div><a class="secondary-button" asp-action="Details" asp-route-id="@Model.PatientId">العودة لملف المريض</a></div>
+<div class="form-card"><div class="panel-heading"><div><h3>بيانات الكشف</h3><small>الزيارة تُسجَّل على حجز تم تسجيل وصوله أو داخل الكشف</small></div></div>
+<form asp-action="NewVisit" method="post" class="form-grid"><input type="hidden" asp-for="PatientId"/><div asp-validation-summary="ModelOnly" class="validation full-span"></div>
+<div class="field full-span"><label>الحجز</label><select asp-for="AppointmentId" required><option value="">اختر الحجز</option>@foreach(var a in apps){<option value="@a.Id" selected="@(a.Id==Model.AppointmentId)">@UiText.Ref(a) — @UiText.DateTimeText(a.StartAt) — @UiText.Appointment(a.Status)</option>}</select>@if(apps.Count==0){<small class="subline">لا توجد حجوزات مسجل وصولها لهذا المريض. سجّل الوصول من شاشة الحجوزات أولاً.</small>}</div>
+<div class="field full-span"><label>الشكوى الرئيسية</label><input asp-for="ChiefComplaint"/></div>
+<div class="field full-span"><label>الأعراض</label><textarea asp-for="Symptoms" rows="2"></textarea></div>
+<div class="field full-span"><label>نتيجة الفحص</label><textarea asp-for="ExaminationNotes" rows="2"></textarea></div>
+<div class="field full-span"><label>خطة العلاج</label><textarea asp-for="TreatmentPlan" rows="2"></textarea></div>
+<div class="field full-span"><label>ملاحظات المتابعة</label><textarea asp-for="FollowUpNotes" rows="2"></textarea></div>
+<div class="field"><label>التشخيص</label><input asp-for="DiagnosisName" placeholder="اسم التشخيص"/></div>
+<div class="field"><label>كود التشخيص (اختياري)</label><input asp-for="DiagnosisCode"/></div>
+<div class="field full-span"><label><b>العلامات الحيوية (اختياري)</b></label></div>
+<div class="field"><label>درجة الحرارة (°م)</label><input asp-for="Temperature" type="number" step="0.1"/></div>
+<div class="field"><label>نبض القلب</label><input asp-for="HeartRate" type="number"/></div>
+<div class="field"><label>الضغط الانقباضي</label><input asp-for="BloodPressureSystolic" type="number"/></div>
+<div class="field"><label>الضغط الانبساطي</label><input asp-for="BloodPressureDiastolic" type="number"/></div>
+<div class="field"><label>معدل التنفس</label><input asp-for="RespiratoryRate" type="number"/></div>
+<div class="field"><label>تشبع الأكسجين (%)</label><input asp-for="OxygenSaturation" type="number" step="0.1"/></div>
+<div class="field"><label>الوزن (كجم)</label><input asp-for="Weight" type="number" step="0.1"/></div>
+<div class="field"><label>الطول (سم)</label><input asp-for="Height" type="number" step="0.1"/></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Details" asp-route-id="@Model.PatientId">إلغاء</a><button class="primary-button">حفظ الزيارة　＋</button></div></form></div>

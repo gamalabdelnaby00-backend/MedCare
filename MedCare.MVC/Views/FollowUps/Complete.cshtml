@@ -1,0 +1,9 @@
+@model FollowUpItemDto
+@{ ViewData["Title"]="نتيجة المتابعة"; var visits=ViewBag.Visits as List<MedicalVisitDto> ?? []; }
+<div class="page-heading"><div><small>الرعاية الطبية / المتابعات</small><h1>تسجيل نتيجة المتابعة</h1><p>@Model.PatientName — موعد المتابعة @UiText.DateText(Model.DueDate)</p></div><a class="secondary-button" asp-action="Index">العودة للمتابعات</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>إغلاق المتابعة</h3><small>تسجيل النتيجة يغلق المتابعة ويحفظها في ملف المريض</small></div></div>
+@if(!string.IsNullOrWhiteSpace(Model.Notes)){<div class="notice">تعليمات الطبيب: @Model.Notes</div>}
+<form asp-action="Complete" asp-route-id="@Model.Id" method="post" class="form-grid">
+<div class="field full-span"><label>نتيجة المتابعة</label><textarea name="result" rows="4" maxlength="2000" required></textarea></div>
+<div class="field full-span"><label>الزيارة المرتبطة (اختياري)</label><select name="followUpVisitId"><option value="">بدون ربط بزيارة</option>@foreach(var v in visits){<option value="@v.Id">@UiText.DateTimeText(v.VisitDate) — @(v.DoctorName??"—")</option>}</select><small class="subline">اختر الزيارة التي تمت فيها المتابعة إن كانت مسجلة في ملف المريض.</small></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ وإغلاق</button></div></form></div>

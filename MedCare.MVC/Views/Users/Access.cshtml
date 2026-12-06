@@ -1,0 +1,9 @@
+@model ManagedUserDto
+@{ ViewData["Title"]="فروع المستخدم والطبيب"; var branches=ViewBag.Branches as List<BranchDto> ?? []; var doctors=ViewBag.Doctors as List<DoctorFullDto> ?? []; }
+<div class="page-heading"><div><small>الإدارة / المستخدمون</small><h1>فروع المستخدم والطبيب</h1><p>@Model.FullName (@Model.UserName)</p></div><a class="secondary-button" asp-action="Index">العودة للمستخدمين</a></div>
+<div class="notice">المستخدم غير الأدمن لا يرى أي بيانات إلا في الفروع المسندة له هنا. ويلزم أن يسجّل دخوله من جديد لتُطبَّق التغييرات.</div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>الفروع المسموحة</h3><small>اختر فرعاً أو أكثر، وحدّد الفرع الرئيسي</small></div></div>
+<form asp-action="Access" asp-route-id="@Model.Id" method="post" class="form-grid">
+<div class="field full-span"><label>الفروع</label>@foreach(var b in branches){<label class="check-field"><input type="checkbox" name="branchIds" value="@b.Id" checked="@Model.BranchIds.Contains(b.Id)"/> @b.Name <span style="margin-inline-start:10px"><input type="radio" name="primaryBranchId" value="@b.Id" checked="@(Model.BranchIds.FirstOrDefault()==b.Id)"/> رئيسي</span></label>}@if(branches.Count==0){<small class="subline">لا توجد فروع نشطة.</small>}</div>
+<div class="field full-span"><label>ربط بحساب طبيب (اختياري)</label><select name="doctorId"><option value="">بدون ربط</option>@foreach(var d in doctors){<option value="@d.Id" selected="@(Model.DoctorId==d.Id)">@d.FullName @(d.SpecialtyName is null?"":"— "+d.SpecialtyName)</option>}</select><small class="subline">الطبيب المرتبط يرى لوحة الطبيب، ولا يستطيع تسجيل زيارات أو روشتات أو تحاليل إلا لحجوزاته هو. يظهر هنا الأطباء غير المرتبطين بمستخدم آخر فقط.</small></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ</button></div></form></div>

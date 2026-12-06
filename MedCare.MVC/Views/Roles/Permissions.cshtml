@@ -1,0 +1,6 @@
+@model RoleDto
+@{ ViewData["Title"]="صلاحيات الدور"; var catalog=ViewBag.Catalog as List<PermissionItemDto> ?? []; var have=Model.Permissions.Select(x=>x.Id).ToHashSet(); }
+<div class="page-heading"><div><small>الأدوار / @Model.Name</small><h1>صلاحيات الدور</h1><p>الصلاحيات المحددة تستبدل الصلاحيات الحالية للدور.</p></div><a class="secondary-button" asp-action="Index">العودة للأدوار</a></div>
+<form asp-action="Permissions" asp-route-id="@Model.Id" method="post">
+@foreach(var g in catalog.GroupBy(x=>x.Module).OrderBy(x=>x.Key)){<section class="panel"><div class="panel-heading"><div><h3>@g.Key</h3></div></div><div class="form-grid" style="padding:16px 20px">@foreach(var p in g.OrderBy(x=>x.Code)){<label class="check-field"><input type="checkbox" name="permissionIds" value="@p.Id" checked="@have.Contains(p.Id)"/> @p.Name <small class="subline">@p.Code</small></label>}</div></section>}
+<div class="form-actions"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ الصلاحيات</button></div></form>

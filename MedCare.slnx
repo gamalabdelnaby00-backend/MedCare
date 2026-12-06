@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="MedCare.API/MedCare.API.csproj" />
+    <Project Path="MedCare.MVC/MedCare.MVC.csproj" />
+    <Project Path="MedCare.Application/MedCare.Application.csproj" />
+    <Project Path="MedCare.Domain/MedCare.Domain.csproj" />
+    <Project Path="MedCare.Infrastructure/MedCare.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="Tests/Tests.csproj" Id="02b7d96e-0d8b-4c74-959c-eae3ed158e0c" />
+</Solution>

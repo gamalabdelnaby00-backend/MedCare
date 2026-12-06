@@ -1,0 +1,11 @@
+@model UpdateMedicalRecordRequest
+@{ ViewData["Title"]="السجل الطبي"; }
+<div class="page-heading"><div><small>ملفات المرضى</small><h1>السجل الطبي</h1><p>@ViewBag.PatientName</p></div><a class="secondary-button" asp-action="Details" asp-route-id="@Model.PatientId">العودة لملف المريض</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>البيانات الصحية العامة</h3><small>سجل واحد مشترك للمريض</small></div></div>
+<form asp-action="Record" method="post" class="form-grid"><input type="hidden" asp-for="PatientId"/><div asp-validation-summary="ModelOnly" class="validation full-span"></div>
+<div class="field"><label>فصيلة الدم</label><select asp-for="BloodType"><option value="">غير محددة</option>@foreach(var b in new[]{"A+","A-","B+","B-","AB+","AB-","O+","O-"}){<option value="@b" selected="@(Model.BloodType==b)">@b</option>}</select></div>
+<div class="field"><label>الحساسية</label><input asp-for="Allergies" placeholder="مثال: بنسلين"/></div>
+<div class="field full-span"><label>الأمراض المزمنة</label><textarea asp-for="ChronicDiseases" rows="2"></textarea></div>
+<div class="field full-span"><label>التاريخ المرضي</label><textarea asp-for="MedicalHistory" rows="3"></textarea></div>
+<div class="field full-span"><label>التاريخ المرضي للعائلة</label><textarea asp-for="FamilyMedicalHistory" rows="3"></textarea></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Details" asp-route-id="@Model.PatientId">إلغاء</a><button class="primary-button">حفظ السجل</button></div></form></div>

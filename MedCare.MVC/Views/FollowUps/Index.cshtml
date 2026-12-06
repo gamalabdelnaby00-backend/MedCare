@@ -1,0 +1,26 @@
+@model List<FollowUpItemDto>
+@{ ViewData["Title"]="المتابعات"; var bucket=(string)ViewBag.Bucket; var branches=ViewBag.Branches as List<BranchDto> ?? []; var branchId=ViewBag.BranchId as Guid?;
+   bool canManage=Context.Session.Can("FollowUps.Manage"); bool canBook=Context.Session.Can("Appointments.Create"); bool canPatient=Context.Session.Can("Patients.View"); bool closed=bucket=="closed";
+   string Tab(string b)=>bucket==b?"tab active":"tab"; }
+<div class="page-heading"><div><small>الرعاية الطبية</small><h1>المتابعات</h1><p>المرضى الذين طلب الطبيب عودتهم: المتأخرون والمستحقون اليوم والقادمون.</p></div></div>
+<form class="filter-line" method="get"><input type="hidden" name="bucket" value="@bucket"/><label>الفرع</label><select name="branchId" onchange="this.form.submit()"><option value="">كل الفروع</option>@foreach(var b in branches){<option value="@b.Id" selected="@(branchId==b.Id)">@b.Name</option>}</select></form>
+<div class="panel"><div class="table-toolbar"><div class="tabs">
+<a class="@Tab("overdue")" asp-action="Index" asp-route-bucket="overdue" asp-route-branchId="@branchId">متأخرة (@ViewBag.Overdue)</a>
+<a class="@Tab("today")" asp-action="Index" asp-route-bucket="today" asp-route-branchId="@branchId">اليوم (@ViewBag.Today)</a>
+<a class="@Tab("upcoming")" asp-action="Index" asp-route-bucket="upcoming" asp-route-branchId="@branchId">القادمة (@ViewBag.Upcoming)</a>
+<a class="@Tab("open")" asp-action="Index" asp-route-bucket="open" asp-route-branchId="@branchId">كل المفتوحة</a>
+<a class="@Tab("closed")" asp-action="Index" asp-route-bucket="closed" asp-route-branchId="@branchId">المغلقة</a>
+<a class="@Tab("all")" asp-action="Index" asp-route-bucket="all" asp-route-branchId="@branchId">الكل</a></div><span class="count-pill">@Model.Count</span></div>
+@if(Model.Count==0){<div class="empty-state"><span>↻</span><b>لا توجد متابعات في هذا القسم</b><small>تُحدَّد المتابعة من صفحة الزيارة الطبية.</small></div>}else{<div class="table-wrap"><table><thead><tr><th>المريض</th><th>الطبيب</th><th>الفرع</th><th>موعد المتابعة</th><th>سعر إعادة الكشف</th><th>الحالة</th><th>@(closed?"النتيجة / السبب":"ملاحظات الطبيب")</th><th>إجراء</th></tr></thead><tbody>
+@foreach(var f in Model){<tr><td><b>@f.PatientName</b><small class="subline">@(f.PatientNumber is null?"":"ملف "+f.PatientNumber)</small></td><td>@f.DoctorName</td><td>@(f.BranchName??"—")</td>
+<td>@UiText.DateText(f.DueDate)@if(f.IsOverdue){<small class="subline" style="color:#c9776d">متأخرة</small>}</td>
+<td>@UiText.PriceRule(f.PriceType,f.PriceValue)<small class="subline">حتى @UiText.DateText(f.EligibleUntil)</small></td>
+<td><span class="status @UiText.FollowUpClass(f.Status)">@UiText.FollowUp(f.Status)</span></td>
+<td style="white-space:normal;max-width:260px">@(closed?(f.Status==3?f.Result:f.CancellationReason):f.Notes)</td>
+<td><div class="actions">
+@if(f.Status is 1 or 2){
+ @if(canBook){<a class="mini-button green-outline" asp-controller="Appointments" asp-action="Create" asp-route-patientId="@f.PatientId" asp-route-doctorId="@f.DoctorId" asp-route-branchId="@f.BranchId">حجز موعد</a>}
+ @if(canManage){<a class="mini-button" asp-action="Complete" asp-route-id="@f.Id">تسجيل النتيجة</a><a class="mini-button danger-outline" asp-action="Cancel" asp-route-id="@f.Id">إلغاء</a>}
+}
+@if(canPatient){<a class="mini-button" asp-controller="Patients" asp-action="Details" asp-route-id="@f.PatientId">ملف المريض</a>}
+</div></td></tr>}</tbody></table></div>}</div>

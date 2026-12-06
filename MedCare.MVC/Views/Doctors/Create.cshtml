@@ -1,0 +1,6 @@
+@model SaveDoctorRequest
+@{ ViewData["Title"]="طبيب جديد"; }
+<div class="page-heading"><div><small>إدارة العيادة</small><h1>إضافة طبيب</h1><p>التخصص والفروع مطلوبان.</p></div><a class="secondary-button" asp-action="Index">العودة للأطباء</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات الطبيب</h3><small>تخصص واحد وفرع أو أكثر</small></div></div>
+<form asp-action="Create" method="post" class="form-grid"><div asp-validation-summary="ModelOnly" class="validation full-span"></div><partial name="_DoctorForm" model="Model"/>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ الطبيب　＋</button></div></form></div>

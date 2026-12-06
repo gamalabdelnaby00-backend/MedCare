@@ -1,0 +1,8 @@
+@model SavePatientRequest
+<div class="field full-span"><label>الاسم الكامل</label><input asp-for="FullName" placeholder="اسم المريض" required/></div>
+<div class="field"><label>رقم الهاتف</label><input asp-for="PhoneNumber" placeholder="01xxxxxxxxx" required/></div>
+<div class="field"><label>البريد الإلكتروني</label><input asp-for="Email" type="email" placeholder="اختياري"/></div>
+<div class="field"><label>تاريخ الميلاد</label><input asp-for="DateOfBirth" type="date" value="@(Model.DateOfBirth?.ToString("yyyy-MM-dd"))"/></div>
+<div class="field"><label>النوع</label><select asp-for="Gender"><option value="0">غير محدد</option><option value="1">ذكر</option><option value="2">أنثى</option></select></div>
+<div class="field full-span"><label>العنوان</label><input asp-for="Address" placeholder="اختياري"/></div>
+<div class="field full-span"><label>ملاحظات</label><textarea asp-for="Notes" rows="3" placeholder="ملاحظات إضافية (اختياري)"></textarea></div>

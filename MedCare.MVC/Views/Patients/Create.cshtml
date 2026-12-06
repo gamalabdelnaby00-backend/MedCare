@@ -1,0 +1,8 @@
+@model SavePatientRequest
+@{ ViewData["Title"]="مريض جديد"; var branches=ViewBag.Branches as List<BranchDto> ?? []; }
+<div class="page-heading"><div><small>ملفات المرضى</small><h1>تسجيل مريض جديد</h1><p>أدخل البيانات الأساسية للمريض.</p></div><a class="secondary-button" asp-action="Index">العودة للمرضى</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات المريض</h3><small>الاسم ورقم الهاتف مطلوبان</small></div></div>
+<form asp-action="Create" method="post" class="form-grid"><div asp-validation-summary="ModelOnly" class="validation full-span"></div>
+<partial name="_PatientForm" model="Model"/>
+<div class="field full-span"><label>الفرع التابع له المريض</label><select asp-for="BranchId"><option value="">بدون تحديد</option>@foreach(var b in branches){<option value="@b.Id">@b.Name</option>}</select></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ المريض　＋</button></div></form></div>

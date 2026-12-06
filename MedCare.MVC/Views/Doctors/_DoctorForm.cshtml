@@ -1,0 +1,12 @@
+@model SaveDoctorRequest
+@{ var branches=ViewBag.Branches as List<BranchDto> ?? []; var specialties=ViewBag.Specialties as Dictionary<Guid,string> ?? []; }
+<div class="field full-span"><label>الاسم الكامل</label><input asp-for="FullName" required/></div>
+<div class="field"><label>اللقب المهني</label><input asp-for="ProfessionalTitle" placeholder="مثال: استشاري"/></div>
+@if(specialties.Count==0){<div class="notice full-span">لا توجد تخصصات بعد. أضف قسماً وتخصصاً من شاشة <a asp-controller="Specialties" asp-action="Index">الأقسام والتخصصات</a> ثم ارجع هنا.</div>}
+<div class="field"><label>التخصص</label><select asp-for="SpecialtyId" required><option value="">اختر التخصص</option>@foreach(var s in specialties){<option value="@s.Key" selected="@(s.Key==Model.SpecialtyId)">@s.Value</option>}</select></div>
+<div class="field"><label>الهاتف</label><input asp-for="PhoneNumber"/></div>
+<div class="field"><label>البريد الإلكتروني</label><input asp-for="Email" type="email"/></div>
+<div class="field"><label>رقم الترخيص</label><input asp-for="LicenseNumber"/></div>
+<div class="field full-span"><label>نبذة</label><textarea asp-for="Biography" rows="3"></textarea></div>
+<label class="check-field full-span"><input type="checkbox" name="enableSpecialty" value="true" checked/> تفعيل التخصص تلقائياً في الفروع المختارة إن لم يكن مفعّلاً (يلزمه صلاحية تعديل الفروع)</label>
+<div class="field full-span"><label>الفروع</label>@foreach(var b in branches){<label class="check-field"><input type="checkbox" name="BranchIds" value="@b.Id" checked="@Model.BranchIds.Contains(b.Id)"/> @b.Name</label>}</div>

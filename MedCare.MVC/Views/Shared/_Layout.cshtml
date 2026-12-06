@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - MedCare</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@if (Context.Session.GetString("AccessToken") is not null)
+{
+<div class="app-shell">
+    <main class="main-area">
+        <header class="topbar">
+            <div class="breadcrumb">العيادة <span>/</span> @ViewData["Title"]</div>
+            <div class="top-actions"><span class="date-label">@DateTime.Today.ToString("dddd، dd MMMM yyyy", new System.Globalization.CultureInfo("ar-EG"))</span><button class="icon-button" type="button" id="themeToggle" title="تغيير المظهر">◐</button><a class="icon-button" asp-controller="Notifications" asp-action="Index" title="الإشعارات">♧</a><div class="quick-search">⌕ <input placeholder="ابحث عن مريض أو حجز..." /></div></div>
+        </header>
+        @if (TempData["Success"] is string success) { <div class="alert success">@success</div> }
+        @if (TempData["Error"] is string error) { <div class="alert error">@error</div> }
+        <div class="page-content">@RenderBody()</div>
+    </main>
+    <aside class="sidebar">
+        <div class="brand"><div class="brand-mark">+</div><div><strong>MedCare</strong><small>إدارة العيادات</small></div></div>
+        <div class="clinic-switch"><span class="clinic-avatar">ع</span><div><b>إدارة العيادات</b><small>اختر الفرع من الشاشة</small></div><span class="muted">⌄</span></div>
+        <div class="nav-caption">القائمة الرئيسية</div>
+        <nav class="side-nav">
+            @{ var ctl = ViewContext.RouteData.Values["controller"]?.ToString() ?? ""; string Act(string c) => ctl == c ? "active" : ""; var can = Context.Session; }
+            @if (can.Can("DoctorWorkspace.View")) { <a asp-controller="Doctor" asp-action="Index" class="@Act("Doctor")"><span>✚</span> لوحة الطبيب</a> }
+            <a asp-controller="Dashboard" asp-action="Index" class="@Act("Dashboard")"><span>▦</span> لوحة اليوم</a>
+            <a asp-controller="Appointments" asp-action="Index" class="@Act("Appointments")"><span>▣</span> الحجوزات</a>
+            <a asp-controller="Patients" asp-action="Index" class="@Act("Patients")"><span>♙</span> المرضى</a>
+            <a asp-controller="Queue" asp-action="Index" class="@Act("Queue")"><span>☷</span> قائمة الانتظار</a>
+            @if (can.Can("FollowUps.View")) { <a asp-controller="FollowUps" asp-action="Index" class="@Act("FollowUps")"><span>↻</span> المتابعات</a> }
+            @if (can.Can("Payments.View")) { <a asp-controller="Billing" asp-action="Index" class="@Act("Billing")"><span>ج</span> الفواتير والمدفوعات</a> }
+            <a asp-controller="Reports" asp-action="Index" class="@Act("Reports")"><span>▤</span> التقارير</a>
+            <div class="nav-caption section-caption">إدارة العيادة</div>
+            @if (can.Can("Doctors.View")) { <a asp-controller="Doctors" asp-action="Index" class="@Act("Doctors")"><span>✚</span> الأطباء</a> }
+            @if (can.Can("Branches.View")) { <a asp-controller="Branches" asp-action="Index" class="@Act("Branches")"><span>⌂</span> الفروع</a> }
+            @if (can.Can("Specialties.Manage") || can.Can("Doctors.View")) { <a asp-controller="Specialties" asp-action="Index" class="@Act("Specialties")"><span>✦</span> الأقسام والتخصصات</a> }
+            @if (can.Can("Services.View")) { <a asp-controller="Services" asp-action="Index" class="@Act("Services")"><span>☰</span> الخدمات والأسعار</a> }
+            @if (can.Can("Schedules.View")) { <a asp-controller="Schedules" asp-action="Index" class="@Act("Schedules")"><span>◷</span> جداول المواعيد</a> }
+            <a asp-controller="Settings" asp-action="Index" class="@Act("Settings")"><span>⚙</span> الإعدادات</a>
+            @if (can.Can("Users.Manage") || can.Can("Roles.Manage") || can.Can("AuditLogs.View") || can.Can("Notifications.View"))
+            {
+                <div class="nav-caption section-caption">الإدارة</div>
+                @if (can.Can("Users.Manage")) { <a asp-controller="Users" asp-action="Index" class="@Act("Users")"><span>♟</span> المستخدمون</a> }
+                @if (can.Can("Roles.Manage")) { <a asp-controller="Roles" asp-action="Index" class="@Act("Roles")"><span>⚿</span> الأدوار والصلاحيات</a> }
+                @if (can.Can("Notifications.View")) { <a asp-controller="Notifications" asp-action="Index" class="@Act("Notifications")"><span>♧</span> الإشعارات</a> }
+                @if (can.Can("AuditLogs.View")) { <a asp-controller="AuditLogs" asp-action="Index" class="@Act("AuditLogs")"><span>☑</span> سجل التدقيق</a> }
+            }
+        </nav>
+        <div class="sidebar-bottom"><div class="help-card"><b>✦　مركز المساعدة</b><small>تحتاج مساعدة في استخدام النظام؟</small><span class="help-link">تواصل مع إدارة النظام　←</span></div><div class="profile"><span class="profile-avatar">م</span><div><b>@(Context.Session.GetString("FullName") ?? "مستخدم النظام")</b><small>مستخدم النظام</small></div><form asp-controller="Account" asp-action="Logout" method="post"><button class="text-button" title="تسجيل الخروج">⋯</button></form></div></div>
+    </aside>
+</div>
+}
+else { @RenderBody() }
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>

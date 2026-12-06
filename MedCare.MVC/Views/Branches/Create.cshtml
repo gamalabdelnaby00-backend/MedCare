@@ -1,0 +1,7 @@
+@model CreateBranchRequest
+@{ ViewData["Title"]="فرع جديد"; }
+<div class="page-heading"><div><small>إدارة العيادة</small><h1>إضافة فرع</h1><p>سيتبع الفرع عيادتك الحالية.</p></div><a class="secondary-button" asp-action="Index">العودة للفروع</a></div>
+<div class="form-card booking-card"><div class="panel-heading"><div><h3>بيانات الفرع</h3></div></div>
+<form asp-action="Create" method="post" class="form-grid"><div asp-validation-summary="ModelOnly" class="validation full-span"></div>
+<div class="field full-span"><label>اسم الفرع</label><input asp-for="Name" required/></div><div class="field"><label>المدينة</label><input asp-for="City"/></div><div class="field"><label>الهاتف</label><input asp-for="PhoneNumber"/></div><div class="field full-span"><label>العنوان</label><input asp-for="Address"/></div><div class="field full-span"><label>ملاحظات</label><textarea asp-for="Notes" rows="2"></textarea></div>
+<div class="form-actions full-span"><a class="secondary-button" asp-action="Index">إلغاء</a><button class="primary-button">حفظ الفرع　＋</button></div></form></div>

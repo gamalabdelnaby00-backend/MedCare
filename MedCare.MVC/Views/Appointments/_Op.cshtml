@@ -1,0 +1,2 @@
+@model OpButton
+<form asp-action="Action" method="post" onsubmit="@(Model.Confirm is null ? null : "return confirm('" + Model.Confirm + "')")"><input type="hidden" name="id" value="@Model.Id"/><input type="hidden" name="operation" value="@Model.Operation"/><input type="hidden" name="branchId" value="@Model.BranchId"/><input type="hidden" name="date" value="@Model.Date.ToString("yyyy-MM-dd")"/><button class="@Model.Css">@Model.Text</button></form>
